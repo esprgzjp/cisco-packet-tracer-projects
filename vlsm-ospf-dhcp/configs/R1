@@ -1,0 +1,30 @@
+!--- R1 ---
+enable
+config term
+hostname R1
+
+int g0/1
+ip address 192.168.11.254 255.255.254.0
+no shut
+
+int g0/2
+ip address 192.168.15.190 255.255.255.192
+no shut
+
+router ospf 11
+router-id 1.1.1.1
+network 192.168.10.0 0.0.1.255 area 51
+network 192.168.15.128 0.0.0.63 area 51
+network 192.168.15.192 0.0.0.3 area 51
+network 192.168.15.200 0.0.0.3 area 51
+
+ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp excluded-address 192.168.15.129 192.168.15.139
+
+ip dhcp pool 300_HOST
+network 192.168.10.0 255.255.254.0
+default 192.168.11.254
+
+ip dhcp pool 50_HOST
+network 192.168.15.128 255.255.255.192
+default 192.168.15.190

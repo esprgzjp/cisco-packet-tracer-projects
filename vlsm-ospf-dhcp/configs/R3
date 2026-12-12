@@ -1,0 +1,30 @@
+!--- R3 ---
+enable
+config term
+hostname R3
+
+int g0/1
+ip address 192.168.15.126 255.255.255.128
+no shut
+
+int g0/2
+ip address 192.168.14.254 255.255.255.0
+no shut
+
+router ospf 11
+router-id 3.3.3.3
+network 192.168.15.0 0.0.0.127 area 51
+network 192.168.14.0 0.0.0.255 area 51
+network 192.168.15.192 0.0.0.3 area 51
+network 192.168.15.196 0.0.0.3 area 51
+
+ip dhcp excluded-address 192.168.15.1 192.168.15.9
+ip dhcp excluded-address 192.168.14.1 192.168.14.9
+
+ip dhcp pool 100_HOST
+network 192.168.15.0 255.255.255.128
+default 192.168.15.126
+
+ip dhcp pool 150_HOST
+network 192.168.14.0 255.255.255.0
+default 192.168.14.254
