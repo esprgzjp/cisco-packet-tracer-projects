@@ -1,0 +1,24 @@
+enab
+confi term
+hostname R2
+enable secret cisco
+service password-encry
+
+int g0/1
+description Dept_D_12HOST
+ip address 172.16.10.238 255.255.255.240
+no shutdown
+exit
+
+int g0/2
+descri Dept_C_32HOST
+ip addre 172.16.10.222 255.255.255.224
+no shut
+exit
+
+int s0/0/0
+ip addr 172.16.10.242 255.255.255.252
+no shut
+exit
+
+ip route 0.0.0.0 0.0.0.0 172.16.10.241
