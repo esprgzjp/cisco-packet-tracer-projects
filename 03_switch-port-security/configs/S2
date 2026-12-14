@@ -1,0 +1,35 @@
+enable
+config ter
+hostname S2
+enable secret cisco
+service password-encry
+banner motd #Authorized Access Only!#
+
+vlan 999
+name blackhole
+
+int range f0/4-24
+switchport mode access
+switchport access vlan 999
+shutdown
+
+int range g0/1-2
+switchport mode access
+switchport access vlan 999
+shutdown
+
+int f0/1
+switchport mode access
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address sticky
+switchport port-security violation restrict
+
+int vlan 1
+ip address 192.168.20.253 255.255.255.0
+no shut
+
+exit
+
+ip default-gateway 192.168.20.254
+copy running-conf startup-config
